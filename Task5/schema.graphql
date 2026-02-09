@@ -1,0 +1,38 @@
+"""
+GraphQL схема для сервиса client-info.
+Альтернатива операциям REST: /clients/{id}, /clients/{id}/documents, /clients/{id}/relatives
+"""
+
+scalar Date
+
+# Сущность клиента
+type Client {
+  id: ID!
+  name: String
+  age: Int
+  documents(limit: Int = 50, offset: Int = 0): [Document]
+  relatives: [Relative]
+}
+
+# Документ клиента
+type Document {
+  id: ID!
+  type: String
+  number: String
+  issueDate: Date
+  expiryDate: Date
+}
+
+# Родственник клиента
+type Relative {
+  id: ID!
+  relationType: String
+  name: String
+  age: Int
+}
+
+type Query {
+  client(id: ID!): Client
+  clientDocuments(id: ID!, limit: Int = 50, offset: Int = 0): [Document]
+  clientRelatives(id: ID!): [Relative]
+}
